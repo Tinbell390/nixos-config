@@ -10,6 +10,12 @@
       ./hardware-configuration.nix
     ];
 
+  # Nix CLIの機能を有効化
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
+
   nixpkgs.config.allowUnfree = true;
 
   # Use the systemd-boot EFI boot loader.
@@ -61,6 +67,7 @@
 			addons = with pkgs;[
 				fcitx5-mozc
 				fcitx5-gtk
+        (callPackage ./karukan.nix {})
 			];
 		};
 	};
@@ -99,25 +106,51 @@
     '';
   };
 
+  environment.systemPackages = with pkgs; [
+    # 基本ツール
+    wget
+    nano
+
+    # Webブラウザ・コミュニケーション
+    google-chrome
+    discord
+    thunderbird
+
+    # 開発・プログラミング
+    vscode
+    git
+    python3
+    uv
+
+    # 文書作成・研究資料管理
+    libreoffice
+    texliveMedium
+    # zotero
+    obsidian
+    kdePackages.okular
+
+    # 画像・イラスト編集
+    inkscape
+    krita
+    libwacom
+
+  ];
+
 
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."tinbell" = {
     isNormalUser = true;
     description = "Tinbell";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "networkmanager" "wheel" "docker"];
     packages = with pkgs; [];
   };
 
-  # List packages installed in system profile.
-  # You can use https://search.nixos.org/ to find more packages (and options).
-   environment.systemPackages = with pkgs; [
-  #   vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-     wget
-     google-chrome
-     git
-     vscode
-   ];
+  # Docker
+  virtualisation.docker.enable = true;
+
+  # Steam
+  programs.steam.enable = true;
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
@@ -165,4 +198,33 @@
   services.desktopManager.cosmic.enable = true;
   # Enable COSMIC Grreter (Login Screen)
   services.displayManager.cosmic-greeter.enable = true;
+  # XDG Desktop Portal
+  xdg.portal = {
+    enable = true;
+
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-gnome
+    ];
+
+    config.cosmic = {
+      default = [ "cosmic" "gtk" ];
+
+      # GNOME互換のSettingsを利用する
+      "org.freedesktop.impl.portal.Settings" = [ "gnome" ];
+    };
+  };
+    # dconf settings
+  programs.dconf = {
+    enable = true;
+
+    profiles.user.databases = [
+      {
+        settings = {
+          "org/gnome/desktop/wm/preferences" = {
+            button-layout = ":minimize,maximize,close";
+          };
+        };
+      }
+    ];
+  };
 }
