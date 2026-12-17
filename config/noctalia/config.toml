@@ -120,4 +120,9 @@ stat = "cpu_temp"
 path = "/home/tinbell/.config/noctalia/wallpaper_light_thema.jpg"
 
 [hooks]
-theme_mode_changed = "if [ \"$NOCTALIA_THEME_MODE\" = dark ]; then noctalia msg wallpaper-set /home/tinbell/.config/noctalia/wallpaper_dark_thema.jpg; noctalia msg config-set widget.session.custom_image \"/home/tinbell/.config/noctalia/icom-dark.webp\"; else noctalia msg wallpaper-set /home/tinbell/.config/noctalia/wallpaper_light_thema.jpg; noctalia msg config-set widget.session.custom_image \"/home/tinbell/.config/noctalia/icom.webp\"; fi"
+# config-set validates its value as TOML, so string paths need inner
+# single quotes ("'/path'"), not just shell quoting.
+theme_mode_changed = "if [ \"$NOCTALIA_THEME_MODE\" = dark ]; then noctalia msg wallpaper-set /home/tinbell/.config/noctalia/wallpaper_dark_thema.jpg; noctalia msg config-set widget.session.custom_image \"'/home/tinbell/.config/noctalia/icom-dark.webp'\"; else noctalia msg wallpaper-set /home/tinbell/.config/noctalia/wallpaper_light_thema.jpg; noctalia msg config-set widget.session.custom_image \"'/home/tinbell/.config/noctalia/icom.webp'\"; fi"
+# theme_mode_changed only fires on a change, so sync once at startup too
+# (e.g. logging in after sunset would otherwise keep the light assets).
+started = "if [ \"$(noctalia msg theme-mode-get)\" = dark ]; then noctalia msg wallpaper-set /home/tinbell/.config/noctalia/wallpaper_dark_thema.jpg; noctalia msg config-set widget.session.custom_image \"'/home/tinbell/.config/noctalia/icom-dark.webp'\"; else noctalia msg wallpaper-set /home/tinbell/.config/noctalia/wallpaper_light_thema.jpg; noctalia msg config-set widget.session.custom_image \"'/home/tinbell/.config/noctalia/icom.webp'\"; fi"
