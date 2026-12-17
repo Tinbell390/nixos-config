@@ -8,6 +8,8 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      # niri + Noctalia desktop (system-level part)
+      ./modules/desktop.nix
     ];
 
   # Nix CLIの機能を有効化

@@ -1,0 +1,90 @@
+# Home Manager configuration for tinbell.
+# The niri + Noctalia desktop ported from the iwami (Ubuntu) testbed.
+# Raw config files live in ../config/ and are linked as-is so they stay
+# editable as plain text; Nix only places them.
+{ inputs, pkgs, ... }:
+
+{
+  imports = [
+    inputs.noctalia.homeModules.default
+  ];
+
+  home.username = "tinbell";
+  home.homeDirectory = "/home/tinbell";
+  home.stateVersion = "26.11";
+
+  home.packages = with pkgs; [
+    # Terminals (Alacritty is the main one; foot/WezTerm are trials)
+    alacritty
+    foot
+    wezterm
+    tmux
+
+    # Launcher / shell helpers
+    rofi
+    fuzzel
+    swayidle
+    grim
+    slurp
+    wl-clipboard
+    pavucontrol
+
+    # File manager extras
+    file-roller
+
+    # Modern CLI tools
+    eza
+    tealdeer
+    shfmt
+  ];
+
+  # Noctalia desktop shell: declarative config + NeonMintLime palette.
+  # GUI/IPC changes are stored separately in
+  # ~/.local/state/noctalia/settings.toml and override this.
+  programs.noctalia = {
+    enable = true;
+    settings = ../config/noctalia/config.toml;
+    customPalettes = {
+      NeonMintLime = ../config/noctalia/NeonMintLime.json;
+    };
+  };
+
+  # Session/power icon shown in the bar (widget.session custom_image).
+  home.file.".config/noctalia/icom.webp".source = ../assets/icom.webp;
+
+  xdg.configFile = {
+    "niri/config.kdl".source = ../config/niri/config.kdl;
+    "alacritty/alacritty.toml".source = ../config/alacritty/alacritty.toml;
+    "foot/foot.ini".source = ../config/foot/foot.ini;
+    "wezterm/wezterm.lua".source = ../config/wezterm/wezterm.lua;
+    "rofi/config.rasi".source = ../config/rofi/config.rasi;
+    "fuzzel/fuzzel.ini".source = ../config/fuzzel/fuzzel.ini;
+    "tmux/tmux.conf".source = ../config/tmux/tmux.conf;
+    "gtk-3.0/gtk.css".source = ../config/gtk-3.0/gtk.css;
+    "Thunar/uca.xml".source = ../config/Thunar/uca.xml;
+  };
+
+  # DVI thumbnails disabled: evince-thumbnailer runaway on thesis DVI.
+  home.file.".local/share/thumbnailers/evince.thumbnailer".source =
+    ../config/evince.thumbnailer;
+
+  programs.bash = {
+    enable = true;
+    shellAliases = {
+      ls = "eza --icons=auto --group-directories-first";
+      ll = "eza -l --icons=auto --group-directories-first --git";
+      la = "eza -la --icons=auto --group-directories-first --git";
+      lt = "eza --tree --level=2 --icons=auto --group-directories-first";
+    };
+  };
+
+  # Thunar as the default file manager.
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = {
+      "inode/directory" = "thunar.desktop";
+    };
+  };
+
+  programs.home-manager.enable = true;
+}

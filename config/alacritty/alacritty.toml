@@ -1,0 +1,40 @@
+[window]
+padding = { x = 8, y = 8 }
+
+[font]
+size = 11.5
+
+[font.normal]
+family = "Ubuntu Sans Mono"
+
+[colors.primary]
+background = "#FFFFFF"
+foreground = "#0a1f1a"
+
+[colors.cursor]
+text = "#00332B"
+cursor = "#00ffd5"
+
+[colors.selection]
+text = "#0a1f1a"
+background = "#99ffe6"
+
+[colors.normal]
+black = "#0a1f1a"
+red = "#C0392B"
+green = "#00806b"
+yellow = "#9A6B00"
+blue = "#1D6FA5"
+magenta = "#8E44AD"
+cyan = "#0E7C86"
+white = "#e0fbf3"
+
+[colors.bright]
+black = "#3d5a52"
+red = "#D64545"
+green = "#00c9a7"
+yellow = "#B8860B"
+blue = "#2E86C1"
+magenta = "#A569BD"
+cyan = "#17A2B8"
+white = "#FFFFFF"

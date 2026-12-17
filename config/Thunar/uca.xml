@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+<action>
+	<icon>utilities-terminal</icon>
+	<name>ここでターミナルを開く</name>
+	<submenu></submenu>
+	<unique-id>1700000000000001-1</unique-id>
+	<command>alacritty --working-directory %f</command>
+	<description>Alacrittyをこのフォルダで開く</description>
+	<range></range>
+	<patterns>*</patterns>
+	<startup-notify/>
+	<directories/>
+</action>
+<action>
+	<icon>code</icon>
+	<name>VS Codeで開く</name>
+	<submenu></submenu>
+	<unique-id>1700000000000002-2</unique-id>
+	<command>code %f</command>
+	<description>VS Codeで開く</description>
+	<range></range>
+	<patterns>*</patterns>
+	<startup-notify/>
+	<directories/>
+	<other-files/>
+	<text-files/>
+</action>
+<action>
+	<icon>edit-copy</icon>
+	<name>パスをコピー</name>
+	<submenu></submenu>
+	<unique-id>1700000000000003-3</unique-id>
+	<command>/home/tinbell/.local/bin/copy-path.sh %f</command>
+	<description>絶対パスをクリップボードへコピー</description>
+	<range></range>
+	<patterns>*</patterns>
+	<directories/>
+	<audio-files/>
+	<image-files/>
+	<other-files/>
+	<text-files/>
+	<video-files/>
+</action>
+</actions>

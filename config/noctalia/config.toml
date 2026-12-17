@@ -1,0 +1,111 @@
+# Noctalia declarative config (ported from iwami settings.toml, 2026-12-17)
+# GUI/IPC changes land in ~/.local/state/noctalia/settings.toml and override this.
+config_version = 20
+
+[bar.default]
+capsule = true
+capsule_thickness = 0.98999998159706593
+center = [ "group:g1" ]
+end = [ "group:g3", "tray", "group:g5", "group:g4", "notifications", "group:g2" ]
+margin_ends = 10
+padding = 13
+radius_top_left = 10
+radius_top_right = 10
+shadow = false
+start = [ "launcher", "workspaces", "taskbar", "active_window" ]
+thickness = 33
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g1"
+    members = [ "date", "clock", "weather" ]
+    opacity = 1.0
+    padding = 6.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g2"
+    members = [ "nightlight", "theme_mode", "caffeine", "session" ]
+    opacity = 1.0
+    padding = 6.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g3"
+    members = [ "cpu", "ram" ]
+    opacity = 1.0
+    padding = 6.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g4"
+    members = [ "brightness", "volume" ]
+    opacity = 1.0
+    padding = 6.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g5"
+    members = [ "network", "bluetooth" ]
+    opacity = 1.0
+    padding = 6.0
+
+[location]
+auto_locate = true
+
+
+[shell]
+niri_overview_type_to_launch_enabled = true
+
+    [shell.launcher]
+    app_grid = true
+
+    [shell.panel]
+    border_width = 2.0
+    shadow = false
+    wallpaper_show_names = false
+
+[theme]
+custom_palette = "NeonMintLime"
+mode = "light"
+source = "custom"
+wallpaper_scheme = "m3-content"
+
+
+
+
+[widget.cpu]
+visualization = "none"
+
+[widget.date]
+format = "{:%b %d %a}"
+
+[widget.ram]
+stat = "ram_pct"
+visualization = "none"
+
+[widget.session]
+custom_image = "/home/tinbell/.config/noctalia/icom.webp"
+
+[widget.sysmon]
+stat = "cpu_temp"
