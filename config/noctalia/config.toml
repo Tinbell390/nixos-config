@@ -92,6 +92,11 @@ custom_palette = "NeonMintLime"
 mode = "auto"
 source = "custom"
 wallpaper_scheme = "m3-content"
+sync_color_scheme = true
+
+[theme.templates]
+enable_builtin_templates = true
+builtin_ids = [ "alacritty", "gtk3", "gtk4", "niri" ]
 
 
 
