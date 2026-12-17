@@ -59,6 +59,10 @@
   services.upower.enable = true;
   services.power-profiles-daemon.enable = true;
 
+  # External monitor brightness via DDC/CI (ddcutil). Needs the i2c
+  # group on the user (configuration.nix) and a re-login.
+  hardware.i2c.enable = true;
+
   # Fonts used by the desktop configs.
   fonts.packages = with pkgs; [
     noto-fonts-cjk-sans

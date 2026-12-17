@@ -144,7 +144,7 @@
   users.users."tinbell" = {
     isNormalUser = true;
     description = "Tinbell";
-    extraGroups = [ "networkmanager" "wheel" "docker"];
+    extraGroups = [ "networkmanager" "wheel" "docker" "i2c" ];
     packages = with pkgs; [];
   };
 

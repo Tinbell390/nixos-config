@@ -29,7 +29,8 @@
     wl-clipboard
     pavucontrol
     playerctl # media keys in config/niri/config.kdl
-    brightnessctl # brightness keys in config/niri/config.kdl
+    brightnessctl # brightness keys (internal backlight)
+    ddcutil # brightness keys (external monitor, DDC/CI)
     xwayland-satellite # X11 apps under niri
     libnotify # notify-send, used by copy-path.sh
 
