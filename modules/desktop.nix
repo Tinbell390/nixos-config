@@ -8,6 +8,9 @@
   # COSMIC (enabled in configuration.nix) stays available as a session.
   programs.niri.enable = true;
 
+  # Default to the niri session at the greeter (COSMIC stays selectable).
+  services.displayManager.defaultSession = "niri";
+
   # Polkit authentication agent. On NixOS the binary lives in libexec,
   # not on PATH, so niri's config.kdl cannot spawn it by name; run it as
   # a systemd user service instead.
