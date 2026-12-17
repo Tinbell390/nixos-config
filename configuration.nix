@@ -198,8 +198,9 @@
   system.stateVersion = "26.11"; # Did you read the comment?
   # Enable COSMIC Desktop Enviroment
   services.desktopManager.cosmic.enable = true;
-  # Enable COSMIC Grreter (Login Screen)
-  services.displayManager.cosmic-greeter.enable = true;
+  # Login screen is Noctalia Greeter (modules/desktop.nix);
+  # cosmic-greeter is disabled. COSMIC desktop stays as a session.
+  services.displayManager.cosmic-greeter.enable = false;
   # XDG Desktop Portal
   xdg.portal = {
     enable = true;

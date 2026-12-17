@@ -11,6 +11,11 @@
   # Default to the niri session at the greeter (COSMIC stays selectable).
   services.displayManager.defaultSession = "niri";
 
+  # Noctalia Greeter (greetd) as the login screen, replacing
+  # cosmic-greeter. The nixpkgs module enables greetd, polkit and
+  # AccountsService and configures the greeter session.
+  services.displayManager.noctalia-greeter.enable = true;
+
   # Polkit authentication agent. On NixOS the binary lives in libexec,
   # not on PATH, so niri's config.kdl cannot spawn it by name; run it as
   # a systemd user service instead.
