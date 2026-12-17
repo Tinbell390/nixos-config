@@ -28,6 +28,10 @@
     slurp
     wl-clipboard
     pavucontrol
+    playerctl # media keys in config/niri/config.kdl
+    brightnessctl # brightness keys in config/niri/config.kdl
+    xwayland-satellite # X11 apps under niri
+    libnotify # notify-send, used by copy-path.sh
 
     # File manager extras
     file-roller
@@ -62,6 +66,16 @@
     "tmux/tmux.conf".source = ../config/tmux/tmux.conf;
     "gtk-3.0/gtk.css".source = ../config/gtk-3.0/gtk.css;
     "Thunar/uca.xml".source = ../config/Thunar/uca.xml;
+  };
+
+  # Thunar custom action "パスをコピー" (config/Thunar/uca.xml).
+  home.file.".local/bin/copy-path.sh" = {
+    executable = true;
+    text = ''
+      #!/bin/sh
+      printf '%s' "$1" | wl-copy
+      notify-send "パスをコピーしました" "$1" 2>/dev/null || true
+    '';
   };
 
   # DVI thumbnails disabled: evince-thumbnailer runaway on thesis DVI.

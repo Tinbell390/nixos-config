@@ -8,12 +8,23 @@
   # COSMIC (enabled in configuration.nix) stays available as a session.
   programs.niri.enable = true;
 
-  # Polkit agent is spawned from niri's config.kdl; the package just
-  # needs to be on PATH.
-  environment.systemPackages = with pkgs; [
-    polkit_gnome
-  ];
+  # Polkit authentication agent. On NixOS the binary lives in libexec,
+  # not on PATH, so niri's config.kdl cannot spawn it by name; run it as
+  # a systemd user service instead.
   security.polkit.enable = true;
+  systemd.user.services.polkit-gnome-authentication-agent-1 = {
+    description = "polkit-gnome-authentication-agent-1";
+    wantedBy = [ "graphical-session.target" ];
+    wants = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    serviceConfig = {
+      Type = "simple";
+      ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
+      Restart = "on-failure";
+      RestartSec = 1;
+      TimeoutStopSec = 10;
+    };
+  };
 
   # Services Noctalia uses for network / bluetooth / power widgets.
   networking.networkmanager.enable = true;

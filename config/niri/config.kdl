@@ -269,7 +269,7 @@ layout {
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "noctalia"
-spawn-at-startup "polkit-gnome-authentication-agent-1"
+// polkit agent: systemd user service (modules/desktop.nix); on NixOS it is not on PATH
 spawn-at-startup "swayidle" "-w" "timeout" "600" "noctalia msg session lock" "timeout" "900" "niri msg action power-off-monitors" "resume" "niri msg action power-on-monitors" "before-sleep" "noctalia msg session lock"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
