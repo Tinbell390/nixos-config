@@ -13,7 +13,37 @@
   # Noctalia Greeter (greetd) as the login screen. The nixpkgs
   # module enables greetd, polkit and
   # AccountsService and configures the greeter session.
-  services.displayManager.noctalia-greeter.enable = true;
+  services.displayManager.noctalia-greeter = {
+    enable = true;
+    # NeonMintLime light palette, matching the shell theme.
+    settings.appearance = {
+      scheme = "Synced";
+      theme_mode = "light";
+      wallpaper = {
+        path = "${../assets/wallpaper.jpg}";
+        fill_mode = "crop";
+        fill_color = "#ffffff";
+      };
+      palette = {
+        primary = "#00ffd5";
+        on_primary = "#00332b";
+        secondary = "#00806b";
+        on_secondary = "#ffffff";
+        tertiary = "#00c9a7";
+        on_tertiary = "#00332b";
+        error = "#d92638";
+        on_error = "#ffffff";
+        surface = "#ffffff";
+        on_surface = "#0a1f1a";
+        surface_variant = "#e0fbf3";
+        on_surface_variant = "#3d5a52";
+        outline = "#66ffe0";
+        outline_variant = "#66ffe0";
+        hover = "#ccfff2";
+        on_hover = "#0a1f1a";
+      };
+    };
+  };
 
   # Polkit authentication agent. On NixOS the binary lives in libexec,
   # not on PATH, so niri's config.kdl cannot spawn it by name; run it as

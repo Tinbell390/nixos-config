@@ -109,3 +109,5 @@ custom_image = "/home/tinbell/.config/noctalia/icom.webp"
 
 [widget.sysmon]
 stat = "cpu_temp"
+[wallpaper.default]
+path = "/home/tinbell/.config/noctalia/wallpaper.jpg"
