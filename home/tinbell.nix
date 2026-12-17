@@ -53,6 +53,7 @@
 
   # Session/power icon shown in the bar (widget.session custom_image).
   home.file.".config/noctalia/icom.webp".source = ../assets/icom.webp;
+  home.file.".config/noctalia/icom-dark.webp".source = ../assets/icom-dark.webp;
   home.file.".config/noctalia/wallpaper_light_thema.jpg".source = ../assets/wallpaper_light_thema.jpg;
   home.file.".config/noctalia/wallpaper_dark_thema.jpg".source = ../assets/wallpaper_dark_thema.jpg;
 

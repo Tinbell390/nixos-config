@@ -120,4 +120,4 @@ stat = "cpu_temp"
 path = "/home/tinbell/.config/noctalia/wallpaper_light_thema.jpg"
 
 [hooks]
-theme_mode_changed = "if [ \"$NOCTALIA_THEME_MODE\" = dark ]; then noctalia msg wallpaper-set /home/tinbell/.config/noctalia/wallpaper_dark_thema.jpg; else noctalia msg wallpaper-set /home/tinbell/.config/noctalia/wallpaper_light_thema.jpg; fi"
+theme_mode_changed = "if [ \"$NOCTALIA_THEME_MODE\" = dark ]; then noctalia msg wallpaper-set /home/tinbell/.config/noctalia/wallpaper_dark_thema.jpg; noctalia msg config-set widget.session.custom_image \"/home/tinbell/.config/noctalia/icom-dark.webp\"; else noctalia msg wallpaper-set /home/tinbell/.config/noctalia/wallpaper_light_thema.jpg; noctalia msg config-set widget.session.custom_image \"/home/tinbell/.config/noctalia/icom.webp\"; fi"
