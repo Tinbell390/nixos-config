@@ -7,3 +7,6 @@
 secrets/
 *.key
 *.pem
+
+# ハードウェア情報
+hardware-configuration.nix
