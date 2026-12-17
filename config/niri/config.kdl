@@ -365,10 +365,7 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
-    Mod+Shift+T hotkey-overlay-title="Open a Terminal: foot" { spawn "foot"; }
-    Mod+Ctrl+T hotkey-overlay-title="Open a Terminal: wezterm" { spawn "wezterm"; }
     Mod+D hotkey-overlay-title="Run an Application: noctalia" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
-    Mod+Shift+D hotkey-overlay-title="Run an Application: rofi" { spawn "rofi" "-show" "combi"; }
     Mod+S hotkey-overlay-title="Control Center: noctalia" { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
     Mod+E hotkey-overlay-title="Open File Manager: thunar" { spawn "thunar"; }
     Mod+Ctrl+V hotkey-overlay-title="Clipboard History: noctalia" { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }

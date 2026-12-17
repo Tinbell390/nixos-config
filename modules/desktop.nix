@@ -5,14 +5,13 @@
 
 {
   # niri scrollable-tiling Wayland compositor.
-  # COSMIC (enabled in configuration.nix) stays available as a session.
   programs.niri.enable = true;
 
-  # Default to the niri session at the greeter (COSMIC stays selectable).
+  # Default to the niri session at the greeter.
   services.displayManager.defaultSession = "niri";
 
-  # Noctalia Greeter (greetd) as the login screen, replacing
-  # cosmic-greeter. The nixpkgs module enables greetd, polkit and
+  # Noctalia Greeter (greetd) as the login screen. The nixpkgs
+  # module enables greetd, polkit and
   # AccountsService and configures the greeter session.
   services.displayManager.noctalia-greeter.enable = true;
 
@@ -39,7 +38,7 @@
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   # Portal routing for the niri session. configuration.nix only defines
-  # the cosmic routing; without this, the GNOME portal's FileChooser
+  # routing; without this, the GNOME portal FileChooser
   # tries to launch Nautilus, which is not installed.
   xdg.portal = {
     extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
@@ -58,6 +57,15 @@
   hardware.bluetooth.enable = true;
   services.upower.enable = true;
   services.power-profiles-daemon.enable = true;
+
+  # Audio (previously pulled in by COSMIC): PipeWire + WirePlumber,
+  # needed for wpctl volume keys and Noctalia's volume widget.
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    pulse.enable = true;
+    wireplumber.enable = true;
+  };
 
   # External monitor brightness via DDC/CI (ddcutil). Needs the i2c
   # group on the user (configuration.nix) and a re-login.

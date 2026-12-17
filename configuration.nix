@@ -75,38 +75,6 @@
 	};
 
 
-  # COSMIC Greeter のキーボード配列設定
-  environment.etc."cosmic-greeter/xkb_config".text = ''
-    (
-        rules: "",
-        model: "",
-        layout: "jp",
-        variant: "",
-        options: None,
-        repeat_delay: 600,
-        repeat_rate: 25,
-    )
-  '';
-
-  # Greeter 起動前に設定ファイルを配置する
-  systemd.services.cosmic-greeter-xkb = {
-    description = "Set Japanese keyboard layout for COSMIC Greeter";
-
-    wantedBy = [ "greetd.service" ];
-    before = [ "greetd.service" ];
-
-    serviceConfig.Type = "oneshot";
-
-    script = ''
-      ${pkgs.coreutils}/bin/install \
-        -D \
-        -o cosmic-greeter \
-        -g cosmic-greeter \
-        -m 0644 \
-        /etc/cosmic-greeter/xkb_config \
-        /var/lib/cosmic-greeter/.config/cosmic/com.system76.CosmicComp/v1/xkb_config
-    '';
-  };
 
   environment.systemPackages = with pkgs; [
     # 基本ツール
@@ -114,7 +82,7 @@
     nano
 
     # Webブラウザ・コミュニケーション
-    google-chrome
+    brave
     discord
     thunderbird
 
@@ -196,11 +164,6 @@
   #
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
   system.stateVersion = "26.11"; # Did you read the comment?
-  # Enable COSMIC Desktop Enviroment
-  services.desktopManager.cosmic.enable = true;
-  # Login screen is Noctalia Greeter (modules/desktop.nix);
-  # cosmic-greeter is disabled. COSMIC desktop stays as a session.
-  services.displayManager.cosmic-greeter.enable = false;
   # XDG Desktop Portal
   xdg.portal = {
     enable = true;
@@ -209,12 +172,6 @@
       xdg-desktop-portal-gnome
     ];
 
-    config.cosmic = {
-      default = [ "cosmic" "gtk" ];
-
-      # GNOME互換のSettingsを利用する
-      "org.freedesktop.impl.portal.Settings" = [ "gnome" ];
-    };
   };
     # dconf settings
   programs.dconf = {

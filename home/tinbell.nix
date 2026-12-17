@@ -14,14 +14,11 @@
   home.stateVersion = "26.11";
 
   home.packages = with pkgs; [
-    # Terminals (Alacritty is the main one; foot/WezTerm are trials)
+    # Terminal
     alacritty
-    foot
-    wezterm
     tmux
 
     # Launcher / shell helpers
-    rofi
     fuzzel
     swayidle
     grim
@@ -60,9 +57,6 @@
   xdg.configFile = {
     "niri/config.kdl".source = ../config/niri/config.kdl;
     "alacritty/alacritty.toml".source = ../config/alacritty/alacritty.toml;
-    "foot/foot.ini".source = ../config/foot/foot.ini;
-    "wezterm/wezterm.lua".source = ../config/wezterm/wezterm.lua;
-    "rofi/config.rasi".source = ../config/rofi/config.rasi;
     "fuzzel/fuzzel.ini".source = ../config/fuzzel/fuzzel.ini;
     "tmux/tmux.conf".source = ../config/tmux/tmux.conf;
     "gtk-3.0/gtk.css".source = ../config/gtk-3.0/gtk.css;
