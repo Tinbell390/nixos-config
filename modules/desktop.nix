@@ -26,6 +26,25 @@
     };
   };
 
+  # Electron/Chromium apps (VS Code, Discord, Chrome) need this for
+  # native Wayland + IME under niri.
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
+  # Portal routing for the niri session. configuration.nix only defines
+  # the cosmic routing; without this, the GNOME portal's FileChooser
+  # tries to launch Nautilus, which is not installed.
+  xdg.portal = {
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+    config.niri = {
+      default = [
+        "gnome"
+        "gtk"
+      ];
+      "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+      "org.freedesktop.impl.portal.Settings" = [ "gnome" ];
+    };
+  };
+
   # Services Noctalia uses for network / bluetooth / power widgets.
   networking.networkmanager.enable = true;
   hardware.bluetooth.enable = true;
