@@ -71,7 +71,9 @@ thickness = 33
     padding = 6.0
 
 [location]
-auto_locate = true
+auto_locate = false
+latitude = 35.68
+longitude = 139.69
 
 
 [shell]
@@ -87,7 +89,7 @@ niri_overview_type_to_launch_enabled = true
 
 [theme]
 custom_palette = "NeonMintLime"
-mode = "light"
+mode = "auto"
 source = "custom"
 wallpaper_scheme = "m3-content"
 
@@ -111,3 +113,6 @@ custom_image = "/home/tinbell/.config/noctalia/icom.webp"
 stat = "cpu_temp"
 [wallpaper.default]
 path = "/home/tinbell/.config/noctalia/wallpaper.jpg"
+
+[hooks]
+theme_mode_changed = "if [ \"$NOCTALIA_THEME_MODE\" = dark ]; then noctalia msg wallpaper-set /home/tinbell/.config/noctalia/wallpaper-dark.jpg; else noctalia msg wallpaper-set /home/tinbell/.config/noctalia/wallpaper.jpg; fi"

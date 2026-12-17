@@ -54,6 +54,7 @@
   # Session/power icon shown in the bar (widget.session custom_image).
   home.file.".config/noctalia/icom.webp".source = ../assets/icom.webp;
   home.file.".config/noctalia/wallpaper.jpg".source = ../assets/wallpaper.jpg;
+  home.file.".config/noctalia/wallpaper-dark.jpg".source = ../assets/wallpaper-dark.jpg;
 
   xdg.configFile = {
     "niri/config.kdl".source = ../config/niri/config.kdl;
