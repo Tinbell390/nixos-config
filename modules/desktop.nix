@@ -20,7 +20,7 @@
       scheme = "Synced";
       theme_mode = "light";
       wallpaper = {
-        path = "${../assets/wallpaper.jpg}";
+        path = "${../assets/wallpaper_light_thema.jpg}";
         fill_mode = "crop";
         fill_color = "#ffffff";
       };

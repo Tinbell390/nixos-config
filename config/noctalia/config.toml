@@ -112,7 +112,7 @@ custom_image = "/home/tinbell/.config/noctalia/icom.webp"
 [widget.sysmon]
 stat = "cpu_temp"
 [wallpaper.default]
-path = "/home/tinbell/.config/noctalia/wallpaper.jpg"
+path = "/home/tinbell/.config/noctalia/wallpaper_light_thema.jpg"
 
 [hooks]
-theme_mode_changed = "if [ \"$NOCTALIA_THEME_MODE\" = dark ]; then noctalia msg wallpaper-set /home/tinbell/.config/noctalia/wallpaper-dark.jpg; else noctalia msg wallpaper-set /home/tinbell/.config/noctalia/wallpaper.jpg; fi"
+theme_mode_changed = "if [ \"$NOCTALIA_THEME_MODE\" = dark ]; then noctalia msg wallpaper-set /home/tinbell/.config/noctalia/wallpaper_dark_thema.jpg; else noctalia msg wallpaper-set /home/tinbell/.config/noctalia/wallpaper_light_thema.jpg; fi"
