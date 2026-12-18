@@ -50,3 +50,41 @@ NeonMintLime palette — light white × `#00FFD5`, dark black ×
 sunset (coordinates in `config/noctalia/config.toml`); the wallpaper
 and the session icon follow the mode via hooks. Alacritty, GTK
 (Thunar) and niri colors follow through Noctalia app templates.
+
+## 日常の更新手順
+
+```sh
+cd /etc/nixos
+git pull
+# pullでintent-to-addが外れることがあるため、毎回実行する
+git add -f -N hardware-configuration.nix
+sudo nixos-rebuild switch --flake .#nixos
+```
+
+ビルドだけ確認したい場合は `switch` の代わりに `build` を使う。
+
+## ハードウェア構成が変わったとき（別PCで起動した場合など）
+
+```sh
+cd /etc/nixos
+sudo nixos-generate-config --show-hardware-config > hardware-configuration.nix
+git add -f -N hardware-configuration.nix
+sudo nixos-rebuild switch --flake .#nixos
+```
+
+`hardware-configuration.nix` はマシン固有なのでgitにはコミットしない（`.gitignore` 済み）。
+ファイルシステムのUUIDは外付けSSD側のものなのでPCが変わっても不変。
+カーネルモジュールまわりは `modules/portable-hardware.nix` で広めに確保している。
+
+## 新しいPCで初めてセットアップするとき
+
+```sh
+sudo git clone https://github.com/Tinbell390/nixos-config.git /etc/nixos
+cd /etc/nixos
+sudo nixos-generate-config --show-hardware-config > hardware-configuration.nix
+git add -f -N hardware-configuration.nix
+sudo nixos-rebuild switch --flake .#nixos
+```
+
+`assets/` 配下の画像（壁紙・アイコン）がリポジトリに無い場合は、
+配置して `git add assets/` してからビルドする。
