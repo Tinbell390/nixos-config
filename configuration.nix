@@ -10,6 +10,9 @@
       ./hardware-configuration.nix
       # niri + Noctalia desktop (system-level part)
       ./modules/desktop.nix
+      # Broad hardware support for booting the external SSD on
+      # multiple PCs
+      ./modules/portable-hardware.nix
     ];
 
   # Nix CLIの機能を有効化
