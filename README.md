@@ -1,6 +1,9 @@
 # nixos-config
 
-Tinbell's NixOS configuration. Desktop: niri + Noctalia (shell and
+Tinbell's NixOS configuration (hostname `WindArc`; the flake
+configuration is still named `nixos`, so rebuilds use `.#nixos`).
+It boots from a 256GB external SSD on multiple PCs, so the config
+stays hardware-portable. Desktop: niri + Noctalia (shell and
 greeter), ported from the iwami Ubuntu testbed. Browser: Brave.
 Terminal: Alacritty. File manager: Thunar.
 
@@ -13,6 +16,13 @@ Terminal: Alacritty. File manager: Thunar.
 - `modules/desktop.nix` — system-level desktop: niri as the default
   session, Noctalia greeter, polkit, fonts, Thunar services, DDC/CI
   brightness (ddcutil + i2c group)
+- `modules/portable-hardware.nix` — broad initrd modules and firmware
+  so the same SSD boots on different PCs
+- `modules/virtualisation.nix` — libvirt/QEMU/KVM and the declarative
+  NixVirt definitions in `config/vm/` (Windows VM, default NAT
+  network; unlisted domains/networks are deleted from libvirt).
+  Libvirt secret encryption is disabled because a TPM-sealed key
+  would not open on another PC
 - `home/tinbell.nix` — Home Manager: Noctalia, packages, dotfiles
 - `config/` — raw dotfiles linked into `~/.config/` as plain text
   (niri, Noctalia palette/config, Alacritty, tmux, Thunar, ...)

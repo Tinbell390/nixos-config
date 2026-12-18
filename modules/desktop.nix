@@ -52,7 +52,7 @@
     };
   };
 
-  # Electron/Chromium apps (VS Code, Discord, Chrome) need this for
+  # Electron/Chromium apps (VS Code, Discord, Brave) need this for
   # native Wayland + IME under niri.
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
@@ -103,7 +103,7 @@
   services.tumbler.enable = true;
   programs.thunar = {
     enable = true;
-    plugins = with pkgs.xfce; [
+    plugins = with pkgs; [
       thunar-archive-plugin
       thunar-media-tags-plugin
       thunar-volman
