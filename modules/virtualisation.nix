@@ -13,11 +13,8 @@
       package = pkgs.qemu_kvm;
       # Windows 11 wants a TPM 2.0; swtpm provides it in software.
       swtpm.enable = true;
-      # UEFI firmware (OVMF) with Secure Boot support.
-      ovmf = {
-        enable = true;
-        packages = [ pkgs.OVMFFull.fd ];
-      };
+      # UEFI firmware (OVMF) is available by default in current
+      # nixpkgs; the old qemu.ovmf submodule was removed.
     };
   };
 
