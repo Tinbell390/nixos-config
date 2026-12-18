@@ -34,6 +34,9 @@
     # File manager extras
     file-roller
 
+    # System monitor
+    cosmic-monitor
+
     # Modern CLI tools
     eza
     tealdeer
