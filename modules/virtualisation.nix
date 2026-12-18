@@ -20,16 +20,33 @@
 
   programs.virt-manager.enable = true;
 
+  # qemu-img etc. on PATH for creating the VM disk image by hand.
+  environment.systemPackages = [ pkgs.qemu_kvm ];
+
+  # Let the guest reach DHCP/DNS on the libvirt NAT bridge.
+  networking.firewall.trustedInterfaces = [ "virbr0" ];
+
   # Declarative VM definitions via NixVirt. NOTE: domains not listed
   # here are deleted from libvirt, so keep every VM in this list.
   virtualisation.libvirt = {
     enable = true;
-    connections."qemu:///system".domains = [
-      {
-        definition = ../config/vm/windows.xml;
-        active = null; # do not force running/stopped on rebuild
-      }
-    ];
+    connections."qemu:///system" = {
+      # The default NAT network starts inactive on NixOS; declare it
+      # active so the VM can start. NOTE: networks not listed here
+      # are deleted from libvirt, same as domains below.
+      networks = [
+        {
+          definition = ../config/vm/default-network.xml;
+          active = true;
+        }
+      ];
+      domains = [
+        {
+          definition = ../config/vm/windows.xml;
+          active = null; # do not force running/stopped on rebuild
+        }
+      ];
+    };
   };
 
   # SPICE guest tools channel / USB redirection support.

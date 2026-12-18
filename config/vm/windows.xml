@@ -1,5 +1,6 @@
 <domain type="kvm">
   <name>windows</name>
+  <uuid>e71a006b-95e5-4001-b889-648673ce7496</uuid>
   <memory unit="GiB">8</memory>
   <vcpu>4</vcpu>
   <!-- Generic CPU model so the same VM starts on Intel and AMD hosts. -->
@@ -28,12 +29,12 @@
     <timer name="hypervclock" present="yes"/>
   </clock>
   <devices>
-    <emulator>/run/current-system/sw/bin/qemu-system-x86_64</emulator>
+    <emulator>/run/libvirt/nix-emulators/qemu-system-x86_64</emulator>
     <!-- Disk image and install ISO live outside the Nix store. -->
     <disk type="file" device="disk">
       <driver name="qemu" type="qcow2" discard="unmap"/>
       <source file="/home/tinbell/VMs/windows.qcow2"/>
-      <target dev="vda" bus="virtio"/>
+      <target dev="sdb" bus="sata"/>
     </disk>
     <disk type="file" device="cdrom">
       <driver name="qemu" type="raw"/>
@@ -43,7 +44,7 @@
     </disk>
     <interface type="network">
       <source network="default"/>
-      <model type="virtio"/>
+      <model type="e1000e"/>
     </interface>
     <graphics type="spice" autoport="yes">
       <listen type="address"/>

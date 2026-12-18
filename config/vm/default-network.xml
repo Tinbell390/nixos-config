@@ -1,0 +1,15 @@
+<network>
+  <name>default</name>
+  <uuid>8f3d2c1a-6b4e-4a9f-9c2d-1e5f7a8b9c0d</uuid>
+  <forward mode="nat">
+    <nat>
+      <port start="1024" end="65535"/>
+    </nat>
+  </forward>
+  <bridge name="virbr0" stp="on" delay="0"/>
+  <ip address="192.168.122.1" netmask="255.255.255.0">
+    <dhcp>
+      <range start="192.168.122.2" end="192.168.122.254"/>
+    </dhcp>
+  </ip>
+</network>
