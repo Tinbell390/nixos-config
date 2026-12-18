@@ -4,9 +4,7 @@
   <memory unit="GiB">8</memory>
   <vcpu>4</vcpu>
   <!-- Generic CPU model so the same VM starts on Intel and AMD hosts. -->
-  <cpu mode="custom" match="exact">
-    <model fallback="allow">qemu64</model>
-  </cpu>
+  <cpu mode="host-model" check="none"/>
   <os firmware="efi">
     <type arch="x86_64" machine="q35">hvm</type>
     <boot dev="cdrom"/>
@@ -21,7 +19,6 @@
       <vapic state="on"/>
       <spinlocks state="on" retries="8191"/>
     </hyperv>
-    <smm state="on"/>
   </features>
   <clock offset="localtime">
     <timer name="rtc" tickpolicy="catchup"/>
