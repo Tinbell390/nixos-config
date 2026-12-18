@@ -126,3 +126,8 @@ theme_mode_changed = "if [ \"$NOCTALIA_THEME_MODE\" = dark ]; then noctalia msg 
 # theme_mode_changed only fires on a change, so sync once at startup too
 # (e.g. logging in after sunset would otherwise keep the light assets).
 started = "if [ \"$(noctalia msg theme-mode-get)\" = dark ]; then noctalia msg wallpaper-set /home/tinbell/.config/noctalia/wallpaper_dark_thema.jpg; noctalia msg config-set widget.session.custom_image \"'/home/tinbell/.config/noctalia/icom-dark.webp'\"; else noctalia msg wallpaper-set /home/tinbell/.config/noctalia/wallpaper_light_thema.jpg; noctalia msg config-set widget.session.custom_image \"'/home/tinbell/.config/noctalia/icom.webp'\"; fi"
+
+# Keep the login screen (Noctalia Greeter) in sync with the shell
+# appearance whenever wallpaper/palette/theme mode changes.
+[shell.greeter_sync]
+auto_sync = true

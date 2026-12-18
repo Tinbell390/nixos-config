@@ -15,36 +15,24 @@
   # AccountsService and configures the greeter session.
   services.displayManager.noctalia-greeter = {
     enable = true;
-    # NeonMintLime light palette, matching the shell theme.
-    settings.appearance = {
-      scheme = "Synced";
-      theme_mode = "light";
-      wallpaper = {
-        path = "${../assets/wallpaper_light_thema.jpg}";
-        fill_mode = "crop";
-        fill_color = "#ffffff";
-      };
-      palette = {
-        primary = "#00ffd5";
-        on_primary = "#00332b";
-        secondary = "#00806b";
-        on_secondary = "#ffffff";
-        tertiary = "#00c9a7";
-        on_tertiary = "#00332b";
-        error = "#d92638";
-        on_error = "#ffffff";
-        surface = "#ffffff";
-        on_surface = "#0a1f1a";
-        surface_variant = "#e0fbf3";
-        on_surface_variant = "#3d5a52";
-        outline = "#66ffe0";
-        outline_variant = "#66ffe0";
-        shadow = "#0a1f1a";
-        hover = "#ccfff2";
-        on_hover = "#0a1f1a";
-      };
-    };
+    # Appearance comes from the shell via greeter sync
+    # ([shell.greeter_sync] auto_sync in config/noctalia/config.toml).
+    # A declarative palette/wallpaper here would win over the synced
+    # values and pin the login screen to one theme, so only the
+    # scheme is declared.
+    settings.appearance.scheme = "Synced";
   };
+
+  # Allow tinbell to sync the greeter appearance without a password
+  # prompt (otherwise every auto-sync asks for admin approval).
+  security.polkit.extraConfig = ''
+    polkit.addRule(function(action, subject) {
+      if (action.id == "org.noctalia.greeter.sync-appearance" &&
+          subject.user == "tinbell") {
+        return polkit.Result.YES;
+      }
+    });
+  '';
 
   # Polkit authentication agent. On NixOS the binary lives in libexec,
   # not on PATH, so niri's config.kdl cannot spawn it by name; run it as
