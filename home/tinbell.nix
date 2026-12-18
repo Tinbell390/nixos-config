@@ -61,6 +61,28 @@
   home.file.".config/noctalia/wallpaper_dark_thema.jpg".source = ../assets/wallpaper_dark_thema.jpg;
 
   xdg.configFile = {
+    # COSMIC theme (cosmic-monitor): NeonMintLime via builder keys;
+    # light/dark follows Noctalia hooks (CosmicTheme.Mode/is_dark).
+    "cosmic/com.system76.CosmicTheme.Light.Builder/v1/accent".text =
+      "Some((red: 0.0, green: 1.0, blue: 0.835))";
+    "cosmic/com.system76.CosmicTheme.Light.Builder/v1/bg_color".text =
+      "Some((red: 1.0, green: 1.0, blue: 1.0, alpha: 1.0))";
+    "cosmic/com.system76.CosmicTheme.Light.Builder/v1/primary_container_bg".text =
+      "Some((red: 0.878, green: 0.984, blue: 0.953, alpha: 1.0))";
+    "cosmic/com.system76.CosmicTheme.Light.Builder/v1/secondary_container_bg".text =
+      "Some((red: 0.8, green: 1.0, blue: 0.949, alpha: 1.0))";
+    "cosmic/com.system76.CosmicTheme.Light.Builder/v1/neutral_tint".text =
+      "Some((red: 0.0, green: 0.5, blue: 0.42))";
+    "cosmic/com.system76.CosmicTheme.Dark.Builder/v1/accent".text =
+      "Some((red: 0.616, green: 1.0, blue: 0.0))";
+    "cosmic/com.system76.CosmicTheme.Dark.Builder/v1/bg_color".text =
+      "Some((red: 0.0, green: 0.0, blue: 0.0, alpha: 1.0))";
+    "cosmic/com.system76.CosmicTheme.Dark.Builder/v1/primary_container_bg".text =
+      "Some((red: 0.067, green: 0.102, blue: 0.02, alpha: 1.0))";
+    "cosmic/com.system76.CosmicTheme.Dark.Builder/v1/secondary_container_bg".text =
+      "Some((red: 0.118, green: 0.2, blue: 0.0, alpha: 1.0))";
+    "cosmic/com.system76.CosmicTheme.Dark.Builder/v1/neutral_tint".text =
+      "Some((red: 0.4, green: 0.6, blue: 0.0))";
     "niri/config.kdl".source = ../config/niri/config.kdl;
     "alacritty/alacritty.toml".source = ../config/alacritty/alacritty.toml;
     "fuzzel/fuzzel.ini".source = ../config/fuzzel/fuzzel.ini;
@@ -102,4 +124,5 @@
   };
 
   programs.home-manager.enable = true;
+
 }
