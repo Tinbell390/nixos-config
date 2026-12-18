@@ -39,6 +39,7 @@
         on_surface_variant = "#3d5a52";
         outline = "#66ffe0";
         outline_variant = "#66ffe0";
+        shadow = "#0a1f1a";
         hover = "#ccfff2";
         on_hover = "#0a1f1a";
       };

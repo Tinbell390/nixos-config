@@ -13,8 +13,9 @@
       <feature enabled="yes" name="secure-boot"/>
     </firmware>
     <type arch="x86_64" machine="q35">hvm</type>
-    <boot dev="cdrom"/>
+    <!-- Post-install: boot Windows first; ISO stays attached for repair. -->
     <boot dev="hd"/>
+    <boot dev="cdrom"/>
     <bootmenu enable="yes" timeout="3000"/>
   </os>
   <features>
