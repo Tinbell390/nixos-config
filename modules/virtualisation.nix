@@ -59,9 +59,10 @@
   environment.etc."libvirt/secret.conf".text = ''
     encrypt_data = 0
   '';
-  systemd.services.libvirtd.serviceConfig.LoadCredentialEncrypted =
-    lib.mkForce [ ];
-  # The packaged drop-in Requires the (now masked) key-init service.
-  systemd.services.libvirtd.unitConfig.Requires = lib.mkForce [ ];
+  # Empty assignments reset the packaged 10-secret.conf drop-in
+  # (Requires + LoadCredentialEncrypted for the TPM-sealed key).
+  systemd.services.libvirtd.overrideStrategy = "asDropinIfExists";
+  systemd.services.libvirtd.serviceConfig.LoadCredentialEncrypted = "";
+  systemd.services.libvirtd.unitConfig.Requires = "";
   systemd.services.virt-secret-init-encryption.enable = false;
 }
