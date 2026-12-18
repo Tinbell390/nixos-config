@@ -13,6 +13,8 @@
       # Broad hardware support for booting the external SSD on
       # multiple PCs
       ./modules/portable-hardware.nix
+      # Windows VM (libvirt/QEMU)
+      ./modules/virtualisation.nix
     ];
 
   # Nix CLIの機能を有効化
@@ -115,7 +117,7 @@
   users.users."tinbell" = {
     isNormalUser = true;
     description = "Tinbell";
-    extraGroups = [ "networkmanager" "wheel" "docker" "i2c" ];
+    extraGroups = [ "networkmanager" "wheel" "docker" "i2c" "libvirtd" ];
     packages = with pkgs; [];
   };
 
