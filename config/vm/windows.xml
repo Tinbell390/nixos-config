@@ -6,6 +6,12 @@
   <!-- Generic CPU model so the same VM starts on Intel and AMD hosts. -->
   <cpu mode="host-model" check="none"/>
   <os firmware="efi">
+    <!-- Windows 11 setup checks Secure Boot capability with enrolled
+         Microsoft keys; plain OVMF gets rejected. Requires SMM below. -->
+    <firmware>
+      <feature enabled="yes" name="enrolled-keys"/>
+      <feature enabled="yes" name="secure-boot"/>
+    </firmware>
     <type arch="x86_64" machine="q35">hvm</type>
     <boot dev="cdrom"/>
     <boot dev="hd"/>
@@ -19,6 +25,7 @@
       <vapic state="on"/>
       <spinlocks state="on" retries="8191"/>
     </hyperv>
+    <smm state="on"/>
   </features>
   <clock offset="localtime">
     <timer name="rtc" tickpolicy="catchup"/>
@@ -54,9 +61,11 @@
     <channel type="spicevmc">
       <target type="virtio" name="com.redhat.spice.0"/>
     </channel>
-    <tpm model="tpm-tis">
+    <tpm model="tpm-crb">
       <backend type="emulator" version="2.0"/>
     </tpm>
+    <controller type="usb" index="0" model="qemu-xhci" ports="15"/>
+    <input type="tablet" bus="usb"/>
     <memballoon model="virtio"/>
     <rng model="virtio">
       <backend model="random">/dev/urandom</backend>
