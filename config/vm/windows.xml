@@ -34,12 +34,12 @@
     <!-- Disk image and install ISO live outside the Nix store. -->
     <disk type="file" device="disk">
       <driver name="qemu" type="qcow2" discard="unmap"/>
-      <source file="/home/tinbell/VMs/windows.qcow2"/>
+      <source file="/var/lib/libvirt/images/windows.qcow2"/>
       <target dev="sdb" bus="sata"/>
     </disk>
     <disk type="file" device="cdrom">
       <driver name="qemu" type="raw"/>
-      <source file="/home/tinbell/VMs/windows.iso"/>
+      <source file="/var/lib/libvirt/images/windows.iso"/>
       <target dev="sda" bus="sata"/>
       <readonly/>
     </disk>
