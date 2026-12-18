@@ -4,7 +4,7 @@
 # in the VM definition, not host-passthrough, so the same VM starts
 # on both Intel and AMD machines. Each PC needs VT-x/AMD-V enabled
 # in firmware for KVM acceleration.
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
   virtualisation.libvirtd = {
@@ -51,4 +51,15 @@
 
   # SPICE guest tools channel / USB redirection support.
   virtualisation.spiceUSBRedirection.enable = true;
+
+  # This install boots on multiple PCs from an external SSD, so the
+  # libvirt secrets key must not be sealed to one PC's TPM (libvirtd
+  # fails at the CREDENTIALS step on any other machine). Disable
+  # secret encryption entirely; no libvirt secrets are used.
+  environment.etc."libvirt/secret.conf".text = ''
+    encrypt_data = 0
+  '';
+  systemd.services.libvirtd.serviceConfig.LoadCredentialEncrypted =
+    lib.mkForce [ ];
+  systemd.services.virt-secret-init-encryption.enable = false;
 }
