@@ -63,7 +63,9 @@
   # (Requires + LoadCredentialEncrypted for the TPM-sealed key).
   systemd.services.libvirtd.overrideStrategy = "asDropinIfExists";
   systemd.services.libvirtd.serviceConfig.LoadCredentialEncrypted = "";
-  systemd.services.libvirtd.unitConfig.Requires =
-    lib.mkForce [ "" "libvirtd-config.service" ];
-  systemd.services.virt-secret-init-encryption.enable = false;
+  # Requires= cannot be reset by an empty assignment, so instead of
+  # masking the key-init service (which libvirtd Requires), turn it
+  # into a no-op.
+  systemd.services.virt-secret-init-encryption.serviceConfig.ExecStart =
+    lib.mkForce [ "" "${pkgs.coreutils}/bin/true" ];
 }
