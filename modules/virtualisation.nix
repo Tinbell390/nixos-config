@@ -61,5 +61,7 @@
   '';
   systemd.services.libvirtd.serviceConfig.LoadCredentialEncrypted =
     lib.mkForce [ ];
+  # The packaged drop-in Requires the (now masked) key-init service.
+  systemd.services.libvirtd.unitConfig.Requires = lib.mkForce [ ];
   systemd.services.virt-secret-init-encryption.enable = false;
 }
