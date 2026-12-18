@@ -5,14 +5,13 @@
   <vcpu>4</vcpu>
   <!-- Generic CPU model so the same VM starts on Intel and AMD hosts. -->
   <cpu mode="host-model" check="none"/>
-  <os firmware="efi">
-    <!-- Windows 11 setup checks Secure Boot capability with enrolled
-         Microsoft keys; plain OVMF gets rejected. Requires SMM below. -->
-    <firmware>
-      <feature enabled="yes" name="enrolled-keys"/>
-      <feature enabled="yes" name="secure-boot"/>
-    </firmware>
+  <os>
+    <!-- Explicit loader: firmware="efi" auto-selection fails on some
+         machines ("Unable to find 'efi' firmware"). The secure-code
+         OVMF from the NixOS libvirt module is at a stable path. -->
     <type arch="x86_64" machine="q35">hvm</type>
+    <loader readonly="yes" secure="yes" type="pflash" format="raw">/run/libvirt/nix-ovmf/edk2-x86_64-secure-code.fd</loader>
+    <nvram template="/run/libvirt/nix-ovmf/edk2-i386-vars.fd" templateFormat="raw" format="raw">/var/lib/libvirt/qemu/nvram/windows_VARS.fd</nvram>
     <!-- Post-install: boot Windows first; ISO stays attached for repair. -->
     <boot dev="hd"/>
     <boot dev="cdrom"/>
