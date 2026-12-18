@@ -23,6 +23,18 @@
 
   programs.virt-manager.enable = true;
 
+  # Declarative VM definitions via NixVirt. NOTE: domains not listed
+  # here are deleted from libvirt, so keep every VM in this list.
+  virtualisation.libvirt = {
+    enable = true;
+    connections."qemu:///system".domains = [
+      {
+        definition = ../config/vm/windows.xml;
+        active = null; # do not force running/stopped on rebuild
+      }
+    ];
+  };
+
   # SPICE guest tools channel / USB redirection support.
   virtualisation.spiceUSBRedirection.enable = true;
 }

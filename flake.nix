@@ -13,6 +13,13 @@
     # overriding its inputs changes the derivation hash and misses the
     # upstream binary cache.
     noctalia.url = "github:noctalia-dev/noctalia";
+
+    # Declarative libvirt domains. Use the FlakeHub release, not the
+    # frequently-broken master branch.
+    NixVirt = {
+      url = "https://flakehub.com/f/AshleyYakeley/NixVirt/*.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -23,6 +30,7 @@
         specialArgs = { inherit inputs; };
         modules = [
           ./configuration.nix
+          inputs.NixVirt.nixosModules.default
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
