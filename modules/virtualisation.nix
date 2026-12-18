@@ -63,6 +63,7 @@
   # (Requires + LoadCredentialEncrypted for the TPM-sealed key).
   systemd.services.libvirtd.overrideStrategy = "asDropinIfExists";
   systemd.services.libvirtd.serviceConfig.LoadCredentialEncrypted = "";
-  systemd.services.libvirtd.unitConfig.Requires = "";
+  systemd.services.libvirtd.unitConfig.Requires =
+    lib.mkForce [ "" "libvirtd-config.service" ];
   systemd.services.virt-secret-init-encryption.enable = false;
 }
