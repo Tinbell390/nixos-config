@@ -1,7 +1,8 @@
 # nixos-config
 
-Tinbell's NixOS configuration. Desktop: niri + Noctalia (ported from the
-iwami Ubuntu testbed), with COSMIC kept as an alternative session.
+Tinbell's NixOS configuration. Desktop: niri + Noctalia (shell and
+greeter), ported from the iwami Ubuntu testbed. Browser: Brave.
+Terminal: Alacritty. File manager: Thunar.
 
 ## Layout
 
@@ -9,20 +10,43 @@ iwami Ubuntu testbed), with COSMIC kept as an alternative session.
   the `nixos` system configuration
 - `configuration.nix` — system configuration (imports
   `hardware-configuration.nix`, which is machine-local and not in git)
-- `modules/desktop.nix` — system-level desktop: niri, polkit, fonts,
-  Thunar services
+- `modules/desktop.nix` — system-level desktop: niri as the default
+  session, Noctalia greeter, polkit, fonts, Thunar services, DDC/CI
+  brightness (ddcutil + i2c group)
 - `home/tinbell.nix` — Home Manager: Noctalia, packages, dotfiles
 - `config/` — raw dotfiles linked into `~/.config/` as plain text
-  (niri, Noctalia palette/config, Alacritty, rofi, tmux, ...)
+  (niri, Noctalia palette/config, Alacritty, tmux, Thunar, ...)
 - `assets/` — images referenced by the desktop config
+  (`icom.webp` / `icom-dark.webp` session icons,
+  `wallpaper_light_thema.jpg` / `wallpaper_dark_thema.jpg`)
 - `karukan.nix` — karukan IME package
 
 ## Usage
 
+Flakes only see git-tracked files, so the machine-local hardware
+config has to be intent-to-added before every rebuild (a `git pull`
+can drop the intent-to-add; re-run it if the build complains that
+`hardware-configuration.nix` is not tracked):
+
 ```sh
-# hardware-configuration.nix must exist locally (nixos-generate-config)
+cd /etc/nixos
+# first time only: generate the machine-local hardware config
+sudo nixos-generate-config --show-hardware-config > hardware-configuration.nix
+
+git pull
+git add assets/            # keep the images tracked for the flake
+git add -f -N hardware-configuration.nix
 sudo nixos-rebuild switch --flake .#nixos
 ```
 
-Theme: NeonMintLime palette — light white × `#00FFD5`,
-dark black × `#9DFF00`.
+After a successful rebuild, commit `flake.lock` and any new files in
+`assets/` so the next machine builds the same system. Never commit
+`hardware-configuration.nix`.
+
+## Theme
+
+NeonMintLime palette — light white × `#00FFD5`, dark black ×
+`#9DFF00`. Noctalia switches light/dark automatically at sunrise and
+sunset (coordinates in `config/noctalia/config.toml`); the wallpaper
+and the session icon follow the mode via hooks. Alacritty, GTK
+(Thunar) and niri colors follow through Noctalia app templates.
