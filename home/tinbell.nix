@@ -61,28 +61,85 @@
   home.file.".config/noctalia/wallpaper_dark_thema.jpg".source = ../assets/wallpaper_dark_thema.jpg;
 
   xdg.configFile = {
-    # COSMIC theme (cosmic-monitor): NeonMintLime via builder keys;
+    # COSMIC theme (cosmic-monitor): NeonMintLime written directly
+    # into the compiled theme keys the app reads (v2, #RRGGBBAA);
     # light/dark follows Noctalia hooks (CosmicTheme.Mode/is_dark).
-    "cosmic/com.system76.CosmicTheme.Light.Builder/v1/accent".text =
-      "Some((red: 0.0, green: 1.0, blue: 0.835))";
-    "cosmic/com.system76.CosmicTheme.Light.Builder/v1/bg_color".text =
-      "Some((red: 1.0, green: 1.0, blue: 1.0, alpha: 1.0))";
-    "cosmic/com.system76.CosmicTheme.Light.Builder/v1/primary_container_bg".text =
-      "Some((red: 0.878, green: 0.984, blue: 0.953, alpha: 1.0))";
-    "cosmic/com.system76.CosmicTheme.Light.Builder/v1/secondary_container_bg".text =
-      "Some((red: 0.8, green: 1.0, blue: 0.949, alpha: 1.0))";
-    "cosmic/com.system76.CosmicTheme.Light.Builder/v1/neutral_tint".text =
-      "Some((red: 0.0, green: 0.5, blue: 0.42))";
-    "cosmic/com.system76.CosmicTheme.Dark.Builder/v1/accent".text =
-      "Some((red: 0.616, green: 1.0, blue: 0.0))";
-    "cosmic/com.system76.CosmicTheme.Dark.Builder/v1/bg_color".text =
-      "Some((red: 0.0, green: 0.0, blue: 0.0, alpha: 1.0))";
-    "cosmic/com.system76.CosmicTheme.Dark.Builder/v1/primary_container_bg".text =
-      "Some((red: 0.067, green: 0.102, blue: 0.02, alpha: 1.0))";
-    "cosmic/com.system76.CosmicTheme.Dark.Builder/v1/secondary_container_bg".text =
-      "Some((red: 0.118, green: 0.2, blue: 0.0, alpha: 1.0))";
-    "cosmic/com.system76.CosmicTheme.Dark.Builder/v1/neutral_tint".text =
-      "Some((red: 0.4, green: 0.6, blue: 0.0))";
+    "cosmic/com.system76.CosmicTheme.Light/v2/accent".text = ''
+(
+    base: "#00FFD5FF",
+    hover: "#00E6C0FF",
+    pressed: "#00B396FF",
+    selected: "#CCFFF2FF",
+    selected_text: "#00332BFF",
+    focus: "#00FFD5FF",
+    divider: "#66FFE0FF",
+    on: "#00332BFF",
+    disabled: "#00FFD580",
+    on_disabled: "#3D5A52FF",
+    border: "#00C9A7FF",
+    disabled_border: "#00C9A780",
+)
+    '';
+    "cosmic/com.system76.CosmicTheme.Light/v2/background".text = ''
+(
+    base: "#FFFFFFFF",
+    component: (
+        base: "#E0FBF3FF",
+        hover: "#CCFFF2FF",
+        pressed: "#99FFE6FF",
+        selected: "#CCFFF2FF",
+        selected_text: "#00806BFF",
+        focus: "#00806BFF",
+        divider: "#66FFE033",
+        on: "#0A1F1AFF",
+        disabled: "#E0FBF380",
+        on_disabled: "#3D5A52A6",
+        border: "#66FFE0FF",
+        disabled_border: "#66FFE080",
+    ),
+    divider: "#66FFE0FF",
+    on: "#0A1F1AFF",
+    small_widget: "#E0FBF340",
+)
+    '';
+    "cosmic/com.system76.CosmicTheme.Dark/v2/accent".text = ''
+(
+    base: "#9DFF00FF",
+    hover: "#B8FF4DFF",
+    pressed: "#7ACC00FF",
+    selected: "#1E3300FF",
+    selected_text: "#9DFF00FF",
+    focus: "#9DFF00FF",
+    divider: "#4D6600FF",
+    on: "#1A3300FF",
+    disabled: "#9DFF0080",
+    on_disabled: "#B8D98AFF",
+    border: "#9DFF00FF",
+    disabled_border: "#9DFF0080",
+)
+    '';
+    "cosmic/com.system76.CosmicTheme.Dark/v2/background".text = ''
+(
+    base: "#000000FF",
+    component: (
+        base: "#111A05FF",
+        hover: "#1E3300FF",
+        pressed: "#2E4D00FF",
+        selected: "#1E3300FF",
+        selected_text: "#9DFF00FF",
+        focus: "#9DFF00FF",
+        divider: "#4D660033",
+        on: "#F2FFE6FF",
+        disabled: "#111A0580",
+        on_disabled: "#B8D98AA6",
+        border: "#4D6600FF",
+        disabled_border: "#4D660080",
+    ),
+    divider: "#4D6600FF",
+    on: "#F2FFE6FF",
+    small_widget: "#111A0540",
+)
+    '';
     "niri/config.kdl".source = ../config/niri/config.kdl;
     "alacritty/alacritty.toml".source = ../config/alacritty/alacritty.toml;
     "fuzzel/fuzzel.ini".source = ../config/fuzzel/fuzzel.ini;
