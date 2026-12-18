@@ -9,8 +9,9 @@
   </cpu>
   <os firmware="efi">
     <type arch="x86_64" machine="q35">hvm</type>
-    <boot dev="hd"/>
     <boot dev="cdrom"/>
+    <boot dev="hd"/>
+    <bootmenu enable="yes" timeout="3000"/>
   </os>
   <features>
     <acpi/>
