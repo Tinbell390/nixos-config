@@ -9,4 +9,4 @@ secrets/
 *.pem
 
 # ハードウェア情報
-hardware-configuration.nix
+/hardware-configuration.nix

@@ -98,3 +98,10 @@ sudo nixos-rebuild switch --flake .#nixos
 
 `assets/` 配下の画像（壁紙・アイコン）がリポジトリに無い場合は、
 配置して `git add assets/` してからビルドする。
+
+## Einklang (REGZA PC D714/T7KW)
+
+Second host for browser + office use: `nixos-rebuild switch --flake .#Einklang`.
+Its `hosts/einklang/hardware-configuration.nix` is machine-local but must be
+tracked (committed locally or at least staged) for flakes to see it; only the
+root `/hardware-configuration.nix` (WindArc) is gitignored.
