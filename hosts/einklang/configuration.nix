@@ -36,6 +36,7 @@
       addons = with pkgs; [
         fcitx5-mozc
         fcitx5-gtk
+        (callPackage ../../karukan.nix {})
       ];
     };
   };
@@ -53,6 +54,7 @@
   environment.systemPackages = with pkgs; [
     brave
     libreoffice
+    onlyoffice-desktopeditors
   ];
 
   system.stateVersion = "26.11";
