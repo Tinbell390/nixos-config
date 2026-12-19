@@ -20,6 +20,21 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  # Wi-Fi firmware + microcode for the 2013 hardware.
+  hardware.enableRedistributableFirmware = true;
+  hardware.cpu.intel.updateMicrocode = true;
+
+  # 8GB + HDD: zram avoids falling into slow disk swap.
+  zramSwap.enable = true;
+
+  # Printing (CUPS + mDNS discovery).
+  services.printing.enable = true;
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+  };
+
   networking.hostName = "Einklang";
   networking.networkmanager.enable = true;
 

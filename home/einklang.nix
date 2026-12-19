@@ -19,6 +19,7 @@
     brightnessctl
     xwayland-satellite
     libnotify
+    file-roller
     eza
   ];
 
@@ -37,6 +38,26 @@
       ../assets/wallpaper_dark_thema.jpg;
     "noctalia/icom.webp".source = ../assets/icom.webp;
     "noctalia/icom-dark.webp".source = ../assets/icom-dark.webp;
+  };
+
+  # MS formats open in ONLYOFFICE (MS-Office-like, for trial);
+  # verify the .desktop name after install.
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = {
+      "inode/directory" = "thunar.desktop";
+      "application/pdf" = "brave-browser.desktop";
+      "text/html" = "brave-browser.desktop";
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document" =
+        "org.onlyoffice.desktopeditors.desktop";
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" =
+        "org.onlyoffice.desktopeditors.desktop";
+      "application/vnd.openxmlformats-officedocument.presentationml.presentation" =
+        "org.onlyoffice.desktopeditors.desktop";
+      "application/msword" = "org.onlyoffice.desktopeditors.desktop";
+      "application/vnd.ms-excel" = "org.onlyoffice.desktopeditors.desktop";
+      "application/vnd.ms-powerpoint" = "org.onlyoffice.desktopeditors.desktop";
+    };
   };
 
   programs.bash = {
