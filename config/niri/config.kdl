@@ -42,6 +42,16 @@ input {
         // disabled-on-external-mouse
     }
 
+    // Wacom One 14 (DP-1 at home): map pen/touch to its own output,
+    // otherwise they span the union of all outputs.
+    tablet {
+        map-to-output "DP-1"
+    }
+
+    touch {
+        map-to-output "DP-1"
+    }
+
     mouse {
         // off
         // natural-scroll
