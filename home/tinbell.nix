@@ -51,6 +51,10 @@
       tools # hhline.sty, array.sty, calc.sty
       comment
       booktabs
+      epsf
+      amsmath
+      xcolor
+      graphics
     ]))
 
     # Modern CLI tools
