@@ -40,20 +40,18 @@
     cosmic-monitor
 
     # pLaTeX environment (platex + dvipdfmx + latexmk, Japanese)
-    (texlive.combine {
-      inherit (texlive)
-        scheme-medium
-        collection-langjapanese
-        collection-latexrecommended
-        latexmk
-        cite
-        epic
-        eepic
-        here
-        hhline
-        comment
-        booktabs;
-    })
+    (texliveSmall.withPackages (ps: with ps; [
+      scheme-medium
+      collection-langjapanese
+      collection-latexrecommended
+      latexmk
+      cite
+      eepic # includes epic.sty
+      here
+      hhline
+      comment
+      booktabs
+    ]))
 
     # Modern CLI tools
     eza
