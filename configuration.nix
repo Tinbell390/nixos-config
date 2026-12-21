@@ -137,8 +137,22 @@
 
   # List services that you want to enable:
 
-  # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
+  # Muse access: dedicated account, key-only SSH over Tailscale.
+  users.users.muse = {
+    isNormalUser = true;
+    description = "Muse";
+    extraGroups = [ "docker" ];
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID5k38gIrhBZ1PWq8ErE4kyaYqg+KliNSxatuHKNtTnY hatch"
+    ];
+  };
+
+  services.openssh = {
+    enable = true;
+    settings.PasswordAuthentication = false;
+  };
+
+  services.tailscale.enable = true;
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
