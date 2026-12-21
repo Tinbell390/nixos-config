@@ -48,7 +48,7 @@
       cite
       eepic # includes epic.sty
       here
-      hhline
+      tools # hhline.sty, array.sty, calc.sty
       comment
       booktabs
     ]))
