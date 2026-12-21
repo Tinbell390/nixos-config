@@ -39,6 +39,11 @@
     # System monitor
     cosmic-monitor
 
+    # pLaTeX environment (platex + dvipdfmx + latexmk, Japanese)
+    (texlive.combine {
+      inherit (texlive) scheme-medium collection-langjapanese latexmk;
+    })
+
     # Modern CLI tools
     eza
     tealdeer
