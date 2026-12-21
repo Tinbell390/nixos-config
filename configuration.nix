@@ -152,7 +152,11 @@
   services.openssh = {
     enable = true;
     settings.PasswordAuthentication = false;
+    # Reachable only via Tailscale (see firewall rule below).
+    openFirewall = false;
   };
+
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 22 ];
 
   services.tailscale.enable = true;
 
