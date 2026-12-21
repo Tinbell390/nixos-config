@@ -42,14 +42,16 @@ input {
         // disabled-on-external-mouse
     }
 
-    // Wacom One 14 (DP-1 at home): map pen/touch to its own output,
-    // otherwise they span the union of all outputs.
+    // Wacom One 14 at home: map pen/touch to its own output, otherwise
+    // they span the union of all outputs. Matched by make/model/serial
+    // (not connector name) so this only applies to the home setup and
+    // stays inert on other PCs and on Einklang, which shares this file.
     tablet {
-        map-to-output "DP-1"
+        map-to-output "Wacom Tech Wacom DTC141 Unknown"
     }
 
     touch {
-        map-to-output "DP-1"
+        map-to-output "Wacom Tech Wacom DTC141 Unknown"
     }
 
     mouse {
@@ -85,12 +87,13 @@ input {
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Outputs
 // Remember to uncomment the node by removing "/-"!
-// Wacom One 14 below the main monitor (home setup).
-output "HDMI-A-1" {
+// Wacom One 14 below the main monitor (home setup only; matched by
+// make/model/serial so other PCs keep automatic placement).
+output "ASUSTek COMPUTER INC VP227HF W5LMMU008380" {
     position x=0 y=0
 }
 
-output "DP-1" {
+output "Wacom Tech Wacom DTC141 Unknown" {
     position x=0 y=1080
 }
 
