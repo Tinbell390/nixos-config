@@ -86,6 +86,10 @@ input {
 // https://niri-wm.github.io/niri/Configuration:-Outputs
 // Remember to uncomment the node by removing "/-"!
 // Wacom One 14 below the main monitor (home setup).
+output "HDMI-A-1" {
+    position x=0 y=0
+}
+
 output "DP-1" {
     position x=0 y=1080
 }
