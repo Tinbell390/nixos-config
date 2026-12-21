@@ -142,6 +142,8 @@
     isNormalUser = true;
     description = "Muse";
     extraGroups = [ "docker" ];
+    # "*" unlocks the account for key-only SSH (no password login).
+    hashedPassword = "*";
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID5k38gIrhBZ1PWq8ErE4kyaYqg+KliNSxatuHKNtTnY hatch"
     ];
