@@ -98,7 +98,7 @@
     uv
 
     # 文書作成・研究資料管理
-    libreoffice
+    onlyoffice-desktopeditors
     texliveMedium
     # zotero
     obsidian
