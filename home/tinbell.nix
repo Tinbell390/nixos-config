@@ -41,7 +41,18 @@
 
     # pLaTeX environment (platex + dvipdfmx + latexmk, Japanese)
     (texlive.combine {
-      inherit (texlive) scheme-medium collection-langjapanese latexmk;
+      inherit (texlive)
+        scheme-medium
+        collection-langjapanese
+        collection-latexrecommended
+        latexmk
+        cite
+        epic
+        eepic
+        here
+        hhline
+        comment
+        booktabs;
     })
 
     # Modern CLI tools
