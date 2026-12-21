@@ -31,8 +31,10 @@
     xwayland-satellite # X11 apps under niri
     libnotify # notify-send, used by copy-path.sh
 
-    # File manager extras
+    # File manager extras (Thunar archive plugin uses file-roller)
     file-roller
+    zip
+    unzip
 
     # System monitor
     cosmic-monitor
