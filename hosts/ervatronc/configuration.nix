@@ -33,6 +33,9 @@
   users.users.tinbell = {
     isNormalUser = true;
     extraGroups = [ "wheel" "docker" ];
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBT7f2w03EFQWidOE0zYQpevzmZdjtlhXZousDNUBTAo naito@iwami"
+    ];
   };
 
   # Muse access: dedicated account, key-only SSH from iwami segment.
