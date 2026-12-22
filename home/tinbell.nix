@@ -39,24 +39,6 @@
     # System monitor
     cosmic-monitor
 
-    # pLaTeX environment (platex + dvipdfmx + latexmk, Japanese)
-    (texliveSmall.withPackages (ps: with ps; [
-      scheme-medium
-      collection-langjapanese
-      collection-latexrecommended
-      latexmk
-      cite
-      eepic # includes epic.sty
-      here
-      tools # hhline.sty, array.sty, calc.sty
-      comment
-      booktabs
-      epsf
-      amsmath
-      xcolor
-      graphics
-    ]))
-
     # Modern CLI tools
     eza
     tealdeer
@@ -197,6 +179,22 @@
     enable = true;
     defaultApplications = {
       "inode/directory" = "thunar.desktop";
+      # Office documents open in ONLYOFFICE (migrated from LibreOffice).
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document" =
+        "org.onlyoffice.desktopeditors.desktop";
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" =
+        "org.onlyoffice.desktopeditors.desktop";
+      "application/vnd.openxmlformats-officedocument.presentationml.presentation" =
+        "org.onlyoffice.desktopeditors.desktop";
+      "application/msword" = "org.onlyoffice.desktopeditors.desktop";
+      "application/vnd.ms-excel" = "org.onlyoffice.desktopeditors.desktop";
+      "application/vnd.ms-powerpoint" = "org.onlyoffice.desktopeditors.desktop";
+      "application/vnd.oasis.opendocument.text" =
+        "org.onlyoffice.desktopeditors.desktop";
+      "application/vnd.oasis.opendocument.spreadsheet" =
+        "org.onlyoffice.desktopeditors.desktop";
+      "application/vnd.oasis.opendocument.presentation" =
+        "org.onlyoffice.desktopeditors.desktop";
     };
   };
 

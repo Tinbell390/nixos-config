@@ -99,7 +99,24 @@
 
     # 文書作成・研究資料管理
     onlyoffice-desktopeditors
-    texliveMedium
+    # pLaTeX environment (system-wide so the muse account can build too).
+    # Explicit packages cover the thesis preamble; hhline/array/calc are
+    # in tools, epic.sty is in eepic, latexsym.sty is in latex-fonts.
+    (texliveMedium.withPackages (ps: with ps; [
+      collection-langjapanese
+      collection-latexrecommended
+      latexmk
+      cite
+      eepic
+      here
+      tools
+      comment
+      booktabs
+      epsf
+      amsmath
+      xcolor
+      graphics
+    ]))
     # zotero
     obsidian
     kdePackages.okular
