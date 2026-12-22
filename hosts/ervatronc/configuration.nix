@@ -28,6 +28,7 @@
 
   time.timeZone = "Asia/Tokyo";
   i18n.defaultLocale = "ja_JP.UTF-8";
+  console.keyMap = "jp106";
 
   users.users.tinbell = {
     isNormalUser = true;
