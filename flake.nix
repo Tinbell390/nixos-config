@@ -62,6 +62,13 @@
         ];
       };
 
+      # ErvaTronc: headless compute helper wired directly to iwami.
+      nixosConfigurations.ErvaTronc = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit inputs; };
+        modules = [ ./hosts/ervatronc/configuration.nix ];
+      };
+
       formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt;
     };
 }

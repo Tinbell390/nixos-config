@@ -1,0 +1,67 @@
+# ErvaTronc: headless compute helper (i7-10700T, 16GB, 120GB SSD).
+# Wired directly to iwami; no Wi-Fi. iwami (192.168.50.1) provides NAT.
+{ config, pkgs, ... }:
+
+{
+  imports = [
+    ./hardware-configuration.nix
+    ../../modules/portable-hardware.nix
+  ];
+
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+
+  networking.hostName = "ErvaTronc";
+  networking.useDHCP = false;
+  networking.interfaces.eno1.ipv4.addresses = [
+    {
+      address = "192.168.50.2";
+      prefixLength = 24;
+    }
+  ];
+  networking.defaultGateway = "192.168.50.1";
+  networking.nameservers = [ "1.1.1.1" ];
+
+  time.timeZone = "Asia/Tokyo";
+  i18n.defaultLocale = "ja_JP.UTF-8";
+
+  users.users.tinbell = {
+    isNormalUser = true;
+    extraGroups = [ "wheel" "docker" ];
+  };
+
+  # Muse access: dedicated account, key-only SSH from iwami segment.
+  users.users.muse = {
+    isNormalUser = true;
+    description = "Muse";
+    extraGroups = [ "docker" ];
+    hashedPassword = "*";
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID5k38gIrhBZ1PWq8ErE4kyaYqg+KliNSxatuHKNtTnY hatch"
+    ];
+  };
+
+  services.openssh = {
+    enable = true;
+    settings.PasswordAuthentication = false;
+    openFirewall = false;
+  };
+  networking.firewall.interfaces.eno1.allowedTCPPorts = [ 22 ];
+
+  virtualisation.docker.enable = true;
+
+  environment.systemPackages = with pkgs; [
+    git
+    vim
+    htop
+  ];
+
+  # Keep the small SSD from filling with old generations.
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
+
+  system.stateVersion = "26.11";
+}
