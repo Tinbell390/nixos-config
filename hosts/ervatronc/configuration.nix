@@ -9,6 +9,8 @@
     ../../modules/portable-hardware.nix
   ];
 
+  nixpkgs.config.allowUnfree = true; # firmware from portable-hardware
+
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
