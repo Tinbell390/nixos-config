@@ -1,5 +1,6 @@
 # ErvaTronc: headless compute helper (i7-10700T, 16GB, 120GB SSD).
-# Wired directly to iwami; no Wi-Fi. iwami (192.168.50.1) provides NAT.
+# On the lab LAN via a switching hub; no Wi-Fi. DHCP until a static
+# address is assigned under lab rules.
 { config, pkgs, ... }:
 
 {
@@ -12,15 +13,8 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "ErvaTronc";
-  networking.useDHCP = false;
-  networking.interfaces.eno1.ipv4.addresses = [
-    {
-      address = "192.168.50.2";
-      prefixLength = 24;
-    }
-  ];
-  networking.defaultGateway = "192.168.50.1";
-  networking.nameservers = [ "1.1.1.1" ];
+  networking.useDHCP = true;
+  networking.interfaces.eno1.wakeOnLan.enable = true;
 
   time.timeZone = "Asia/Tokyo";
   i18n.defaultLocale = "ja_JP.UTF-8";
@@ -46,7 +40,10 @@
     settings.PasswordAuthentication = false;
     openFirewall = false;
   };
-  networking.firewall.interfaces.eno1.allowedTCPPorts = [ 22 ];
+  # SSH only from iwami's wired address on the lab LAN.
+  networking.firewall.extraCommands = ''
+    iptables -A nixos-fw -p tcp --dport 22 -s 192.168.1.102 -j nixos-fw-accept
+  '';
 
   virtualisation.docker.enable = true;
 

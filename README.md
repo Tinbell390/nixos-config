@@ -105,3 +105,12 @@ Second host for browser + office use: `nixos-rebuild switch --flake .#Einklang`.
 Its `hosts/einklang/hardware-configuration.nix` is machine-local but must be
 tracked (committed locally or at least staged) for flakes to see it; only the
 root `/hardware-configuration.nix` (WindArc) is gitignored.
+
+## ErvaTronc (headless compute helper)
+
+1. Generate hardware config into the host directory:
+   `nixos-generate-config --show-hardware-config > hosts/ervatronc/hardware-configuration.nix`
+2. `git add -N hosts/ervatronc/hardware-configuration.nix` (flakes only see tracked files)
+3. Build: `sudo nixos-rebuild switch --flake .#ErvaTronc`
+4. Set passwords at install time (root, then `passwd tinbell` on console);
+   remote access is the muse account by key, SSH limited to iwami.
