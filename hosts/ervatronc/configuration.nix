@@ -1,6 +1,6 @@
 # ErvaTronc: headless compute helper (i7-10700T, 16GB, 120GB SSD).
-# On the lab LAN via a switching hub; no Wi-Fi. DHCP until a static
-# address is assigned under lab rules.
+# Isolated segment with iwami via a switching hub (lab wired LAN is
+# down with no recovery prospect); no Wi-Fi, no external exposure.
 { config, pkgs, ... }:
 
 {
@@ -15,8 +15,16 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "ErvaTronc";
-  networking.useDHCP = true;
+  networking.useDHCP = false;
+  networking.interfaces.eno1.ipv4.addresses = [
+    {
+      address = "192.168.50.2";
+      prefixLength = 24;
+    }
+  ];
   networking.interfaces.eno1.wakeOnLan.enable = true;
+  networking.defaultGateway = "192.168.50.1";
+  networking.nameservers = [ "1.1.1.1" ];
 
   time.timeZone = "Asia/Tokyo";
   i18n.defaultLocale = "ja_JP.UTF-8";
@@ -44,7 +52,7 @@
   };
   # SSH only from iwami's wired address on the lab LAN.
   networking.firewall.extraCommands = ''
-    iptables -A nixos-fw -p tcp --dport 22 -s 192.168.1.102 -j nixos-fw-accept
+    iptables -A nixos-fw -p tcp --dport 22 -s 192.168.50.1 -j nixos-fw-accept
   '';
 
   virtualisation.docker.enable = true;
