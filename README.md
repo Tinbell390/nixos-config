@@ -114,3 +114,23 @@ root `/hardware-configuration.nix` (WindArc) is gitignored.
 3. Build: `sudo nixos-rebuild switch --flake .#ErvaTronc`
 4. Set passwords at install time (root, then `passwd tinbell` on console);
    remote access is the muse account by key, SSH limited to iwami.
+
+Access (standard procedure, verified 2026-12-25):
+
+- ErvaTronc sits on the isolated segment 192.168.50.2/24, reachable only
+  from iwami (192.168.50.1). It is never exposed outside that segment.
+- The `muse` account (docker group, no password) accepts Muse's key;
+  `tinbell` accepts iwami's naito key. SSH is key-only and the firewall
+  accepts port 22 only from 192.168.50.1.
+- From Muse's VM, use `~/workspace/nixos-config-tools/ssh-ervatronc.sh
+  [command...]`: it SSHes to iwami over Tailscale with agent forwarding,
+  then to muse@192.168.50.2. Without agent forwarding the second hop is
+  refused, because iwami's muse account holds no key for ErvaTronc.
+- Wake procedure on iwami: activate the `ervatronc` NetworkManager
+  profile, enable NAT for 192.168.50.0/24 via Wi-Fi, send the WoL magic
+  packet to a4:bb:6d:94:08:8e, then wait for SSH. Script:
+  `~/workspace/nixos-config-tools/wake-ervatronc.sh` (run on iwami, sudo).
+- Rebuild after pulling this repo on ErvaTronc:
+  `git pull && git add -f -N hosts/ervatronc/hardware-configuration.nix`
+  (if the intent-to-add was dropped), then
+  `sudo nixos-rebuild switch --flake .#ErvaTronc`.
