@@ -62,6 +62,14 @@
     onlyoffice-desktopeditors
     git
     vim
+    # Rust development
+    rustc
+    cargo
+    clippy
+    rustfmt
+    rust-analyzer
+    gcc
+    pkg-config
   ];
 
   system.stateVersion = "26.11";
