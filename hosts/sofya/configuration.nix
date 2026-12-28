@@ -70,6 +70,8 @@
     rust-analyzer
     gcc
     pkg-config
+    vscode
+    obsidian
   ];
 
   system.stateVersion = "26.11";
