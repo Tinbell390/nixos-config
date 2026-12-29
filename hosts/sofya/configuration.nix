@@ -57,6 +57,12 @@
 
   virtualisation.docker.enable = true;
 
+  # Local LLM inference on the RX 9060 XT (gfx1200, native ROCm support).
+  services.ollama = {
+    enable = true;
+    package = pkgs.ollama-rocm;
+  };
+
   environment.systemPackages = with pkgs; [
     brave
     onlyoffice-desktopeditors
