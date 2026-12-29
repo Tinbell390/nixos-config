@@ -96,6 +96,14 @@
     git
     python3
     uv
+    # Rust development
+    rustc
+    cargo
+    clippy
+    rustfmt
+    rust-analyzer
+    gcc
+    pkg-config
 
     # 文書作成・研究資料管理
     onlyoffice-desktopeditors
