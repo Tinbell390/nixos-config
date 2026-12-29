@@ -61,6 +61,9 @@
   services.ollama = {
     enable = true;
     package = pkgs.ollama-rocm;
+    environmentVariables = {
+      OLLAMA_CONTEXT_LENGTH = "16384";
+    };
   };
 
   environment.systemPackages = with pkgs; [
